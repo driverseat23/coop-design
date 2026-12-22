@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<style>
+:root, [data-theme="light"] { --chassis: #D9D3C3; --panel: #E6E1D4; --well: #EEE9DD; --well-line: #D6CFBE; --line: #B9B2A0; --edge: #77705F; --bezel: #2B2C30; --ink: #2B2C30; --ink-muted: #55534C; --key: #EEE8D6; --key-hover: #F6F1E3; --accent: #F2A900; --accent-text: #6E4A00; --select: #F6E2A4; --on-key: #2B2C30; --playhead: #2B2C30; --rec: #D2301F; --rec-well: #F4D2CB; --led-off: #A9A292; --lcd: #B8D4A8; --lcd-ink: #1F2A1C; --focus: #2B2C30; --meter-well: #2B2C30; --meter-off: #3E3F45; --meter-ok: #5FC46A; --meter-hot: #F2A900; --meter-clip: #FF4D3D; --meter-gr: #7AA2E3; --clip-edge: rgba(43, 44, 48, 0.45); --wave-ink: rgba(43, 44, 48, 0.55); --inst-kick: #E7893A; --inst-snare: #EDD36A; --inst-cymbal: #CFDDE6; --inst-perc: #4FA3A5; --inst-bass: #7AA2E3; --inst-guitar: #8DB04A; --inst-keys: #B79CE8; --inst-brass: #C9A27A; --inst-vox: #D27BB5; --inst-fx: #A7A9B4; --key-cap: inset 0 -4px 0 rgba(0, 0, 0, 0.18); --pad-cap: inset 0 -5px 0 rgba(0, 0, 0, 0.2); --well-inset: inset 0 2px 0 rgba(0, 0, 0, 0.07); --led-glow: 0 0 0 2px rgba(242, 169, 0, 0.3); }
+[data-theme="dark"] { --chassis: #2B2C30; --panel: #36373C; --well: #222327; --well-line: #2E2F34; --line: #45464C; --edge: #85868E; --bezel: #0F1012; --ink: #ECE7DA; --ink-muted: #B2AC9C; --key: #4A4B51; --key-hover: #56575E; --accent: #F2A900; --accent-text: #F2B21C; --select: #4A3E1C; --on-key: #2B2C30; --playhead: #F2A900; --rec: #FF7466; --rec-well: #4A1714; --led-off: #24252A; --lcd: #16231A; --lcd-ink: #8FE39B; --focus: #F2A900; --meter-well: #141518; --meter-off: #26272C; --meter-ok: #5FC46A; --meter-hot: #F2A900; --meter-clip: #FF4D3D; --meter-gr: #7AA2E3; --clip-edge: rgba(0, 0, 0, 0.6); --wave-ink: rgba(43, 44, 48, 0.55); --inst-kick: #E7893A; --inst-snare: #EDD36A; --inst-cymbal: #CFDDE6; --inst-perc: #4FA3A5; --inst-bass: #7AA2E3; --inst-guitar: #8DB04A; --inst-keys: #B79CE8; --inst-brass: #C9A27A; --inst-vox: #D27BB5; --inst-fx: #A7A9B4; --key-cap: inset 0 -4px 0 rgba(0, 0, 0, 0.45); --pad-cap: inset 0 -5px 0 rgba(0, 0, 0, 0.35); --well-inset: inset 0 2px 0 rgba(0, 0, 0, 0.4); --led-glow: 0 0 0 2px rgba(242, 169, 0, 0.3); }
+:root { --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --radius-sm: 3px; --radius-md: 6px; --radius-lg: 10px; --radius-round: 50%; --touch-min: 44px; --key-h: 40px; --key-h-sm: 28px; --track-h: 64px; --track-header-w: 260px; --strip-w: 104px; --pad-h: 56px; --pad-junior: 160px; --font-label: "Barlow Condensed", "Arial Narrow", sans-serif; --font-sans: "Barlow", "Segoe UI", system-ui, sans-serif; --font-lcd: "Share Tech Mono", Consolas, ui-monospace, monospace; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Barlow"; src: url("../fonts/Barlow-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Share Tech Mono"; src: url("../fonts/ShareTechMono-Regular.ttf"); font-weight: 400; }
+</style>
+<style>
+/* Henhouse + Chanticleer: component styles. Every value comes from a token in tokens.json. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 22px; background: var(--chassis); color: var(--ink); }
+
+/* Preview scaffolding: the same component in both themes */
+.hw-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hw-themes.stack { grid-template-columns: minmax(0, 1fr); }
+.hw-theme { background: var(--chassis); color: var(--ink); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.hw-tag, .hw-silk { margin: 0; font-family: var(--font-label); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
+.hw-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.hw-col { display: flex; flex-direction: column; gap: var(--space-2); }
+.hw-heading { margin: 0; font-family: var(--font-label); font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hw-wordmark { margin: 0; font-family: var(--font-label); font-size: 19px; line-height: 22px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hw-chip { display: inline-block; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--ink); color: var(--chassis); font-family: var(--font-lcd); font-size: 12px; line-height: 16px; }
+.hw-chip.accent { background: var(--accent); color: var(--on-key); }
+.hw-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.hw-well { background: var(--well); box-shadow: var(--well-inset); }
+
+/* Key */
+.hw-key { font-family: var(--font-label); font-size: 15px; line-height: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; min-width: var(--touch-min); height: var(--key-h); padding: 0 var(--space-3) 4px; border: 1px solid var(--edge); border-radius: var(--radius-md); background: var(--key); color: var(--ink); box-shadow: var(--key-cap); display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); cursor: pointer; }
+.hw-key:hover { background: var(--key-hover); }
+.hw-key:active, .hw-key.is-pressed { box-shadow: none; transform: translateY(2px); padding-bottom: 0; }
+.hw-key.is-on, .hw-key.is-on:hover { background: var(--accent); color: var(--on-key); }
+.hw-key.is-inst, .hw-key.is-inst:hover { background: var(--c); color: var(--on-key); }
+.hw-key.is-armed, .hw-key.is-armed:hover { background: var(--rec-well); border-color: var(--rec); color: var(--ink); }
+.hw-key:focus-visible, .hw-key.is-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hw-key:disabled { opacity: .4; cursor: default; }
+.hw-key.sm { height: var(--key-h-sm); min-width: 26px; padding: 0 6px 3px; font-size: 13px; line-height: 16px; }
+.hw-key.sm:active, .hw-key.sm.is-pressed { padding-bottom: 0; }
+.hw-key svg { display: block; }
+.hw-rec-dot { display: block; width: 14px; height: 14px; border-radius: var(--radius-round); background: var(--rec); }
+.hw-led { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--led-off); }
+.hw-led.on { background: var(--accent); box-shadow: var(--led-glow); }
+.hw-led.rec { background: var(--rec); }
+
+/* LCD */
+.hw-lcd { display: inline-flex; align-items: baseline; gap: var(--space-3); padding: var(--space-1) var(--space-3); background: var(--lcd); color: var(--lcd-ink); border: 2px solid var(--bezel); border-radius: var(--radius-sm); font-family: var(--font-lcd); font-size: 14px; line-height: 18px; box-shadow: var(--well-inset); white-space: nowrap; }
+.hw-lcd .xl { font-size: 32px; line-height: 36px; }
+.hw-lcd .lg { font-size: 22px; line-height: 26px; }
+.hw-lcd .sm { font-size: 12px; line-height: 16px; }
+.hw-lcd.stacked { flex-direction: column; align-items: stretch; gap: 2px; }
+.hw-lcd .kv { display: flex; justify-content: space-between; gap: var(--space-3); }
+
+/* Switch (segmented selector) */
+.hw-switch { display: inline-flex; border: 1px solid var(--edge); border-radius: var(--radius-md); overflow: hidden; background: var(--key); }
+.hw-switch button { font-family: var(--font-label); font-size: 14px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; height: var(--touch-min); min-width: var(--touch-min); padding: 0 var(--space-3); border: 0; border-right: 1px solid var(--edge); background: var(--key); color: var(--ink); cursor: pointer; }
+.hw-switch button:last-child { border-right: 0; }
+.hw-switch button:hover { background: var(--key-hover); }
+.hw-switch button.is-on { background: var(--accent); color: var(--on-key); }
+.hw-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+
+/* Knob */
+.hw-knob { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.hw-knob svg { display: block; }
+.hw-knob .k-track { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.hw-knob .k-val { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.hw-knob .k-body { fill: var(--key); stroke: var(--edge); stroke-width: 1; }
+.hw-knob .k-ptr { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.hw-knob .hw-lcd { padding: 0 var(--space-2); font-size: 12px; line-height: 16px; }
+
+/* Fader */
+.hw-fader { position: relative; width: 44px; flex: none; }
+.hw-fader .slot { position: absolute; left: 19px; top: 10px; bottom: 10px; width: 6px; border-radius: 3px; background: var(--meter-well); }
+.hw-fader .cap { position: absolute; left: 4px; width: 36px; height: 48px; border: 1px solid var(--edge); border-radius: var(--radius-sm); background: var(--key); box-shadow: var(--key-cap); }
+.hw-fader .cap::after { content: ""; position: absolute; left: 6px; right: 6px; top: 21px; height: 2px; background: var(--ink); }
+.hw-scale { position: relative; width: 26px; flex: none; font-family: var(--font-lcd); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.hw-scale span { position: absolute; right: 0; transform: translateY(50%); }
+
+/* Meter */
+.hw-meter { display: inline-flex; gap: 3px; padding: 4px; background: var(--meter-well); border: 2px solid var(--bezel); border-radius: var(--radius-sm); box-shadow: var(--well-inset); }
+.hw-meter .ch { display: flex; flex-direction: column-reverse; gap: 2px; width: 10px; }
+.hw-meter .seg { height: 4px; border-radius: 1px; background: var(--meter-off); }
+.hw-meter .seg.ok { background: var(--meter-ok); }
+.hw-meter .seg.hot { background: var(--meter-hot); }
+.hw-meter .seg.clip { background: var(--meter-clip); }
+.hw-meter .seg.gr { background: var(--meter-gr); }
+.hw-meter .clipled { height: 6px; margin-bottom: 3px; border-radius: 1px; background: var(--meter-off); }
+.hw-meter .clipled.on { background: var(--meter-clip); }
+.hw-mini { display: flex; flex-direction: column; gap: 2px; width: 64px; padding: 3px; background: var(--meter-well); border-radius: 2px; }
+.hw-mini .bar { display: flex; height: 4px; background: var(--meter-off); }
+.hw-mini .ok { background: var(--meter-ok); }
+.hw-mini .hot { background: var(--meter-hot); }
+.hw-mini .over { background: var(--meter-clip); }
+
+/* Screens */
+.hw-screen { background: var(--chassis); color: var(--ink); display: flex; flex-direction: column; min-height: 100%; }
+.hw-status { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-4); border-top: 1px solid var(--line); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.hw-status .grow { flex: 1; }
+
+/* Henhouse: transport */
+.hw-transport { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--chassis); border-bottom: 1px solid var(--line); min-height: 60px; }
+.hw-transport .grow { flex: 1; }
+
+/* Henhouse: tracks and clips */
+.hw-track { display: flex; height: var(--track-h); border-bottom: 1px solid var(--line); }
+.hw-track .head { width: var(--track-header-w); flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) 0 var(--space-3); background: var(--panel); border-right: 1px solid var(--line); }
+.hw-track.is-selected .head { background: var(--select); }
+.hw-track .num { width: 30px; height: 30px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); border: 1px solid var(--clip-edge); background: var(--c); color: var(--on-key); font-family: var(--font-lcd); font-size: 12px; box-shadow: var(--key-cap); padding-bottom: 3px; }
+.hw-track .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hw-track .name { margin: 0; font-family: var(--font-label); font-size: 15px; line-height: 18px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-track .keys { display: flex; gap: var(--space-1); }
+.hw-track .io { display: flex; align-items: center; gap: 6px; font-family: var(--font-lcd); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.hw-track .lane { flex: 1; position: relative; background: var(--well); box-shadow: var(--well-inset); overflow: hidden; }
+.hw-track.is-muted .hw-clip { opacity: .4; }
+.hw-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--bars, 8), minmax(0, 1fr)); pointer-events: none; }
+.hw-grid span { border-left: 1px solid var(--well-line); }
+.hw-clip { position: absolute; top: 6px; bottom: 6px; border-radius: var(--radius-sm); border: 1px solid var(--clip-edge); background: var(--c); color: var(--on-key); overflow: hidden; }
+.hw-clip .ttl { position: absolute; left: 6px; top: 2px; right: 6px; font-family: var(--font-lcd); font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hw-clip svg { position: absolute; left: 0; right: 0; bottom: 3px; width: 100%; height: 30px; }
+.hw-clip svg path, .hw-clip svg rect { fill: var(--wave-ink); }
+.hw-clip.is-rec { background: var(--rec-well); border: 2px solid var(--rec); color: var(--ink); }
+.hw-clip.is-rec svg path { fill: var(--rec); }
+.hw-clip.is-selected { outline: 2px solid var(--focus); outline-offset: 1px; }
+.hw-playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--playhead); pointer-events: none; }
+.hw-ruler { display: flex; height: 24px; background: var(--chassis); border-bottom: 1px solid var(--line); }
+.hw-ruler .pad { width: var(--track-header-w); flex: none; border-right: 1px solid var(--line); }
+.hw-ruler .bars { flex: 1; display: grid; grid-template-columns: repeat(var(--bars, 8), minmax(0, 1fr)); }
+.hw-ruler .bars span { padding: 4px 6px 0; border-left: 1px solid var(--line); font-family: var(--font-lcd); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+
+/* Mixer: channel strip and master */
+.hw-strip { width: var(--strip-w); flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.hw-strip.is-selected { background: var(--select); }
+.hw-strip .tab { align-self: stretch; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--c); color: var(--on-key); border: 1px solid var(--clip-edge); font-family: var(--font-label); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.hw-strip .fm { display: flex; gap: 6px; align-items: stretch; }
+.hw-master { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+
+/* Chanticleer: pads and steps */
+.hw-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.hw-pad { height: var(--pad-h); display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; padding: 6px 8px 10px; border-radius: var(--radius-md); border: 1px solid var(--clip-edge); background: var(--c); color: var(--on-key); box-shadow: var(--pad-cap); font-family: var(--font-label); font-size: 15px; line-height: 18px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-align: left; cursor: pointer; }
+.hw-pad.is-lit { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hw-pad:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hw-pad .hw-led { background: rgba(43, 44, 48, .25); }
+.hw-pad.is-lit .hw-led { background: #FFFFFF; }
+.hw-pad.junior { width: var(--pad-junior); height: var(--pad-junior); flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-4); font-size: 22px; line-height: 26px; }
+.hw-pad.junior svg { display: block; width: 72px; height: 72px; }
+.hw-steps { display: flex; align-items: flex-end; gap: var(--space-2); }
+.hw-step { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hw-step .hw-key { width: var(--touch-min); min-width: 0; padding: 0 0 4px; }
+.hw-step.alt .hw-key { background: var(--panel); }
+.hw-step.alt .hw-key.is-on { background: var(--accent); }
+.hw-step.is-now .hw-key { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hw-xy { position: relative; border-radius: var(--radius-md); background: var(--well); box-shadow: var(--well-inset); border: 1px solid var(--edge); overflow: hidden; }
+.hw-xy .dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: var(--radius-round); background: var(--accent); border: 2px solid var(--on-key); }
+
+@media (prefers-reduced-motion: reduce) { .hw-key, .hw-pad { transition: none; } }
+</style>
+<meta charset="utf-8">
+<title>StepRow · preview</title>
+</head>
+<body>
+<div id="root" class="hw-themes stack"></div>
+<script>
+(function () {
+var THEMES = [['light', 'Light · Putty'], ['dark', 'Dark · Graphite']];
+function themed(body) {
+  document.getElementById('root').innerHTML = THEMES.map(function (t) {
+    return '<section class="hw-theme" data-theme="' + t[0] + '"><p class="hw-tag">' + t[1] + '</p>' + body(t[0]) + '</section>';
+  }).join('');
+}
+function svg16(inner) { return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">' + inner + '</svg>'; }
+var ICON = {
+  start: svg16('<path fill="currentColor" d="M3 2h2v12H3z M14 2L6 8l8 6z"/>'),
+  stop: svg16('<rect x="3" y="3" width="10" height="10" fill="currentColor"/>'),
+  play: svg16('<path fill="currentColor" d="M4 2l10 6-10 6z"/>'),
+  loop: svg16('<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5V5a2 2 0 0 1 2-2h7 M10 1l2 2l-2 2 M13 9.5V11a2 2 0 0 1-2 2H4 M6 15l-2-2l2-2"/>'),
+  click: svg16('<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M5 14.5L7 2h2l2 12.5z M8 10l4-6"/>'),
+  lock: svg16('<path fill="currentColor" d="M4 7h8v7H4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/>')
+};
+function key(label, o) {
+  o = o || {};
+  var cls = 'hw-key' + (o.sm ? ' sm' : '') + (o.on ? ' is-on' : '') + (o.inst ? ' is-inst' : '') + (o.armed ? ' is-armed' : '') + (o.pressed ? ' is-pressed' : '') + (o.focus ? ' is-focus' : '');
+  var style = o.inst ? '--c:var(--' + o.inst + ');' : '';
+  if (o.style) style += o.style;
+  return '<button class="' + cls + '"' + (style ? ' style="' + style + '"' : '') + (o.aria ? ' aria-label="' + o.aria + '"' : '') +
+    (o.on ? ' aria-pressed="true"' : '') + (o.disabled ? ' disabled' : '') + '>' + label + '</button>';
+}
+var REC = '<span class="hw-rec-dot"></span>';
+
+/* Pixel art on the 12x12 grid */
+var PX = {
+  house: ['............', '.....hh.....', '....hhhh....', '...hhrrhh...', '..hhhrrhhh..', '.hhhhhhhhhh.', '.h.......hh.', '.hhhhhhhhhh.', '.h.....hhhh.', '.hhhhhhhhhh.', '.hhh......h.', '.hhhhhhhhhh.'],
+  rooster: ['.....c......', '...c.c.c....', '...ccccc....', '..hhhhhhh...', '.hhhhhheh...', '.hhhhhhhhbb.', '.hhhhhhhhb..', '.hhhhhhhw...', '..hhhhhhww..', '...hhhh.w...', '...hhh......', '...hhh......'],
+  boom: ['....dddd....', '..dddddddd..', '.dd......dd.', '.d...dd...d.', 'dd..dddd..dd', 'd..dddddd..d', 'd..dddddd..d', 'dd..dddd..dd', '.d...dd...d.', '.dd......dd.', '..dddddddd..', '....dddd....'],
+  clap: ['.....dd.....', '.....dd.....', '.d...dd...d.', '..d..dd..d..', '...d.dd.d...', 'dddddddddddd', 'dddddddddddd', '...d.dd.d...', '..d..dd..d..', '.d...dd...d.', '.....dd.....', '.....dd.....'],
+  tss: ['............', '.....dd.....', '..dddddddd..', 'dddddddddddd', '..dddddddd..', '.....dd.....', '.....dd.....', '.....dd.....', '.....dd.....', '....dddd....', '...dd..dd...', '..dd....dd..'],
+  ding: ['.....dd.....', '....dddd....', '...dddddd...', '...dddddd...', '..dddddddd..', '..dddddddd..', '..dddddddd..', '.dddddddddd.', 'dddddddddddd', '............', '.....dd.....', '............']
+};
+var LOGO = { h: 'currentColor', r: '#E23A2E', c: '#E23A2E', w: '#E23A2E', b: '#F2A900', d: 'currentColor' };
+function pixel(name, size) {
+  var d = {};
+  PX[name].forEach(function (row, y) {
+    for (var x = 0; x < row.length; x++) { var ch = row[x]; if (LOGO[ch]) (d[ch] = d[ch] || []).push('M' + x + ' ' + y + 'h1v1h-1z'); }
+  });
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">' +
+    Object.keys(d).map(function (k) { return '<path fill="' + LOGO[k] + '" d="' + d[k].join('') + '"/>'; }).join('') + '</svg>';
+}
+
+/* Meters: 30 segments of 2 dB from -60 to 0 dBFS */
+var METER_H = 201;
+function meter(chs, label) {
+  return '<div class="hw-meter" role="img" aria-label="' + (label || 'Level meter') + '">' + chs.map(function (c) {
+    var s = '';
+    for (var i = 0; i < 30; i++) {
+      var lo = -60 + i * 2, top = lo + 2, cls = '';
+      if (c.gr != null) cls = i >= 30 - Math.round(c.gr * 1.5) ? ' gr' : '';
+      else if (c.l > lo || (c.p != null && c.p > lo && c.p <= top)) cls = top > -3 ? ' clip' : (top > -12 ? ' hot' : ' ok');
+      s += '<span class="seg' + cls + '"></span>';
+    }
+    return '<div class="ch">' + s + '<span class="clipled' + (c.clip ? ' on' : '') + '"></span></div>';
+  }).join('') + '</div>';
+}
+function scale(vals) {
+  return '<div class="hw-scale" style="height:' + METER_H + 'px" aria-hidden="true">' + vals.map(function (v) {
+    return '<span style="bottom:' + (6 + (v + 60) / 60 * 178).toFixed(1) + 'px">' + v + '</span>';
+  }).join('') + '</div>';
+}
+function mini(l) {
+  return '<div class="hw-mini" role="img" aria-label="Level">' + l.map(function (db) {
+    var f = Math.max(0, (db + 60) / 60), ok = Math.min(f, 0.8), hot = Math.max(0, Math.min(f, 0.95) - 0.8), cl = Math.max(0, f - 0.95);
+    return '<div class="bar"><span class="ok" style="width:' + (ok * 100).toFixed(1) + '%"></span><span class="hot" style="width:' + (hot * 100).toFixed(1) + '%"></span><span class="over" style="width:' + (cl * 100).toFixed(1) + '%"></span></div>';
+  }).join('') + '</div>';
+}
+
+/* Fader and knob */
+function faderPos(db) { if (db <= -60) return 0; if (db >= -12) return 0.55 + (db + 12) / 18 * 0.45; return Math.max(0.03, 0.1 + (db + 48) / 36 * 0.45); }
+function fader(db, label) {
+  var c = 24 + (1 - faderPos(db)) * (METER_H - 48);
+  return '<div class="hw-fader" style="height:' + METER_H + 'px" role="slider" tabindex="0" aria-label="' + (label || 'Volume') + '" aria-valuemin="-60" aria-valuemax="6" aria-valuenow="' + db + '" aria-valuetext="' + db + ' dB"><span class="slot"></span><span class="cap" style="top:' + (c - 24).toFixed(1) + 'px"></span></div>';
+}
+function kpt(a, r) { var t = (a - 90) * Math.PI / 180; return [22 + r * Math.cos(t), 22 + r * Math.sin(t)]; }
+function karc(a0, a1, r) {
+  var p0 = kpt(a0, r), p1 = kpt(a1, r);
+  return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+}
+function knob(v, label, val, centered) {
+  var a = -135 + 270 * v, a0 = centered ? 0 : -135, p = kpt(a, 11);
+  return '<div class="hw-knob"><svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="' + label + ' ' + val + '">' +
+    '<path class="k-track" d="' + karc(-135, 135, 19) + '"/>' +
+    (Math.abs(a - a0) > 1 ? '<path class="k-val" d="' + karc(Math.min(a0, a), Math.max(a0, a), 19) + '"/>' : '') +
+    '<circle class="k-body" cx="22" cy="22" r="14"/><line class="k-ptr" x1="22" y1="22" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '"/></svg>' +
+    '<span class="hw-silk">' + label + '</span><span class="hw-lcd">' + val + '</span></div>';
+}
+
+/* Henhouse: clips, tracks, ruler, transport */
+function wave(seed, n, kind) {
+  var x = (seed * 7919) % 233280, d = '';
+  for (var i = 0; i < n; i++) {
+    x = (x * 9301 + 49297) % 233280;
+    var r = x / 233280;
+    var env = kind === 'drum' ? (i % 6 === 0 ? 1 : (i % 6 === 3 ? 0.55 : 0.18)) : 0.35 + 0.65 * Math.abs(Math.sin(i / 6 + seed));
+    var h = Math.max(1, Math.round((0.35 + 0.65 * r) * env * 14));
+    d += 'M' + i * 2 + ' ' + (15 - h) + 'h1.3v' + 2 * h + 'h-1.3z';
+  }
+  return '<svg viewBox="0 0 ' + n * 2 + ' 30" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
+}
+function notes(seed) {
+  var x = seed, s = '';
+  for (var i = 0; i < 16; i++) {
+    x = (x * 9301 + 49297) % 233280;
+    s += '<rect x="' + (i * 6.25 + 0.5) + '" y="' + (4 + Math.floor(x / 233280 * 22)) + '" width="' + (i % 4 === 3 ? 2.5 : 5) + '" height="3"/>';
+  }
+  return '<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">' + s + '</svg>';
+}
+function clip(c) {
+  return '<div class="hw-clip' + (c.rec ? ' is-rec' : '') + (c.sel ? ' is-selected' : '') + '" style="left:' + c.l + '%;width:' + c.w + '%;--c:var(--' + c.inst + ')">' +
+    '<span class="ttl">' + c.name + '</span>' + (c.kind === 'midi' ? notes(c.seed) : wave(c.seed, Math.max(12, Math.round(c.w * 2.4)), c.kind)) + '</div>';
+}
+function track(o) {
+  return '<div class="hw-track' + (o.sel ? ' is-selected' : '') + (o.muted ? ' is-muted' : '') + '">' +
+    '<div class="head"><span class="num" style="--c:var(--' + o.inst + ')">' + o.n + '</span>' +
+    '<div class="meta"><p class="name">' + o.name + '</p><div class="io"><span>' + o.io + '</span>' + mini(o.lvl || [-60, -60]) + '</div></div>' +
+    '<div class="keys">' + key('M', { sm: 1, on: o.muted, aria: 'Mute ' + o.name }) + key('S', { sm: 1, on: o.solo, aria: 'Solo ' + o.name }) +
+    key(o.armed ? '<span class="hw-led rec"></span>' : 'R', { sm: 1, armed: o.armed, aria: 'Record arm ' + o.name }) + '</div></div>' +
+    '<div class="lane"><div class="hw-grid">' + Array(9).join('<span></span>') + '</div>' + o.clips.map(clip).join('') + '</div></div>';
+}
+function ruler() {
+  var s = '';
+  for (var i = 1; i <= 8; i++) s += '<span>' + i + '</span>';
+  return '<div class="hw-ruler"><div class="pad"></div><div class="bars">' + s + '</div></div>';
+}
+function playhead(f) { return '<span class="hw-playhead" style="left:calc(var(--track-header-w) + (100% - var(--track-header-w)) * ' + f + ')"></span>'; }
+function transport(recording) {
+  return '<div class="hw-transport">' + pixel('house', 24) + '<p class="hw-wordmark">Henhouse</p><span class="hw-chip">HH-01</span><span class="grow"></span>' +
+    '<div class="hw-row" style="flex-wrap:nowrap">' + key(ICON.start, { aria: 'Go to start' }) + key(ICON.stop, { aria: 'Stop' }) + key(ICON.play, { aria: 'Play', on: true }) +
+    key(REC, { aria: 'Record', armed: recording }) + key(ICON.loop, { aria: 'Loop', on: true }) + key(ICON.click, { aria: 'Metronome' }) + '</div><span class="grow"></span>' +
+    '<div class="hw-lcd"><span class="lg">012.3.04</span><span>126.0 BPM</span><span>4/4</span></div>' + mini([-9, -11]) + '</div>';
+}
+
+/* Mixer */
+function strip(o) {
+  return '<div class="hw-strip' + (o.sel ? ' is-selected' : '') + '">' +
+    '<span class="tab" style="--c:var(--' + o.inst + ')">' + o.name + '</span>' +
+    '<span class="hw-lcd" style="padding:0 6px"><span class="sm">' + o.io + '</span></span>' +
+    knob((o.pan + 1) / 2, 'Pan', o.panTxt, true) +
+    '<div class="hw-row" style="gap:4px;flex-wrap:nowrap">' + key('M', { sm: 1, on: o.muted, aria: 'Mute ' + o.name }) + key('S', { sm: 1, on: o.solo, aria: 'Solo ' + o.name }) +
+    key(o.armed ? '<span class="hw-led rec"></span>' : 'R', { sm: 1, armed: o.armed, aria: 'Record arm ' + o.name }) + '</div>' +
+    '<div class="fm">' + fader(o.db, o.name + ' volume') + meter([{ l: o.lvl[0], p: o.peak }, { l: o.lvl[1], p: o.peak - 1.5 }], o.name + ' level') + '</div>' +
+    '<span class="hw-lcd"><span class="sm">' + (o.db > 0 ? '+' : '') + o.db.toFixed(1) + ' dB</span></span></div>';
+}
+function master(w) {
+  function col(inner, label) { return '<div class="hw-col" style="align-items:center;gap:4px">' + inner + '<span class="hw-silk">' + label + '</span></div>'; }
+  return '<div class="hw-master" style="width:' + w + 'px">' +
+    '<div class="hw-row" style="justify-content:space-between"><p class="hw-heading">Master</p><span class="hw-chip">OUT 1-2</span></div>' +
+    '<div class="hw-lcd stacked"><span class="kv"><span>INTEGRATED</span><span>-14.2 LUFS</span></span><span class="kv"><span>SHORT-TERM</span><span>-12.8 LUFS</span></span>' +
+    '<span class="kv"><span>TRUE PEAK</span><span>-1.1 dBTP</span></span><span class="kv"><span>RANGE</span><span>6.4 LU</span></span></div>' +
+    '<div class="hw-row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px">' + col(scale([0, -6, -12, -24, -36, -48, -60]), 'dB') +
+    col(meter([{ l: -6.5, p: -1.1 }, { l: -7.4, p: -1.6 }], 'Master level'), 'L · R') + col(meter([{ gr: 3 }], 'Limiter gain reduction 3 dB'), 'GR') + col(fader(0, 'Master volume'), 'Out') + '</div>' +
+    '<div class="hw-row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px">' + knob(0.88, 'Ceiling', '-1.0') + knob(0.35, 'Drive', '+2.0') +
+    '<div class="hw-col" style="gap:8px">' + key('Limit', { on: true }) + key('Mono') + '</div></div>' +
+    key('Export mix', { style: 'width:100%' }) + '</div>';
+}
+
+/* Chanticleer */
+var PADS = [['KICK', 'inst-kick'], ['KICK 2', 'inst-kick'], ['SNARE', 'inst-snare'], ['CLAP', 'inst-snare'], ['CL HAT', 'inst-cymbal'], ['OP HAT', 'inst-cymbal'], ['RIDE', 'inst-cymbal'], ['CRASH', 'inst-cymbal'],
+  ['TOM L', 'inst-perc'], ['TOM M', 'inst-perc'], ['TOM H', 'inst-perc'], ['RIM', 'inst-snare'], ['COWBELL', 'inst-perc'], ['SHAKER', 'inst-perc'], ['TAMB', 'inst-perc'], ['FX', 'inst-perc']];
+function pads(lit) {
+  return '<div class="hw-pads">' + PADS.map(function (p, i) {
+    var on = lit.indexOf(i) !== -1;
+    return '<button class="hw-pad' + (on ? ' is-lit' : '') + '" style="--c:var(--' + p[1] + ')">' + p[0] + '<span class="hw-led"></span></button>';
+  }).join('') + '</div>';
+}
+function juniorPad(name, pic, inst, lit) {
+  return '<button class="hw-pad junior' + (lit ? ' is-lit' : '') + '" style="--c:var(--' + inst + ')">' + pixel(pic, 72) + name + '</button>';
+}
+function steps(on, now, label, inst) {
+  var s = '';
+  for (var i = 0; i < 16; i++) {
+    var a = on.indexOf(i) !== -1, grp = Math.floor(i / 4) % 2 === 1;
+    s += '<div class="hw-step' + (grp ? ' alt' : '') + (i === now ? ' is-now' : '') + '"><span class="hw-led' + (a ? ' on' : '') + '"></span>' +
+      key('<span class="hw-silk" style="color:inherit">' + (i + 1) + '</span>', { on: a, aria: label + ' step ' + (i + 1) }) + '</div>';
+  }
+  return '<div class="hw-steps">' + key(label, { inst: inst, style: 'width:96px' }) + s + '</div>';
+}
+
+/* Screens: Light / Dark / System */
+function appearanceSwitch() {
+  return '<div class="hw-switch" role="group" aria-label="Appearance"><button data-mode="light">Light</button><button data-mode="dark">Dark</button><button data-mode="system">System</button></div>';
+}
+function screen(html, mode) {
+  var root = document.getElementById('root');
+  root.innerHTML = html;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function apply() {
+    root.setAttribute('data-theme', mode === 'system' ? (mq.matches ? 'dark' : 'light') : mode);
+    [].forEach.call(root.querySelectorAll('[data-mode]'), function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]');
+    if (b) { mode = b.getAttribute('data-mode'); apply(); }
+  });
+  if (mq.addEventListener) mq.addEventListener('change', function () { if (mode === 'system') apply(); });
+  apply();
+}
+
+themed(function () {
+  return '<div class="hw-col" style="gap:12px">' + steps([0, 4, 8, 10, 12], 5, 'Kick', 'inst-kick') + steps([4, 12], 5, 'Snare', 'inst-snare') + '</div>';
+});
+})();
+</script>
+</body>
+</html>
